@@ -1,0 +1,9 @@
+Vendor: Infineon RSA Library (emulated)
+Device class: National ID smartcard, key ceremony log excerpt
+Reported modulus bit-length: 69
+Advisory: Independent researchers have observed that keys generated
+by this library follow the pattern p = k*M + (65537^a mod M) for a
+small primorial M, drastically reducing effective prime entropy.
+This is the exact structural flaw behind the real-world ROCA
+vulnerability (CVE-2017-15361) that affected ~760,000 Estonian ID
+cards.
