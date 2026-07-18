@@ -1,0 +1,10 @@
+=== SOC Incident Log (excerpt) ===
+Host: FIN-WORKSTATION-07
+Alert: Mass file rename/encryption activity detected by EDR
+Estimated encryption window (from EDR process timeline):
+  2026-07-15 08:00:55 UTC  --  2026-07-15 08:09:38 UTC
+  (unix timestamp range: 1784102455 - 1784102978)
+Malware sample recovered: 'cipherlock.exe' (static analysis in
+  progress -- decompiled logic shows it seeds Python's `random`
+  module using the system clock at execution time, then derives
+  a 16-byte AES key and IV directly from that PRNG output.)
