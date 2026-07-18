@@ -1,0 +1,19 @@
+=== Incident Notes ===
+An internal cookie-validation endpoint was found to leak two
+distinct error messages depending on the ciphertext submitted:
+  "Invalid padding"  -- the PKCS7 padding was malformed
+  "Invalid MAC"      -- padding was fine, but the MAC check
+                       (run only after padding passes) failed
+
+The endpoint's internal logic has been extracted and compiled
+to oracle.pyc so it can be queried locally, offline, with no
+network access or hosting required:
+
+    import oracle
+    result = oracle.query(iv, ciphertext_block)  # both 16 bytes
+    # result is 'Invalid padding' or 'Invalid MAC'
+
+admin_cookie.bin contains a captured admin session cookie:
+the first 16 bytes are the IV, the rest is AES-CBC ciphertext.
+Recover its plaintext using only the oracle above -- no key
+required.
