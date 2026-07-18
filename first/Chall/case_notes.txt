@@ -1,0 +1,15 @@
+=== Bug Bounty Researcher's Notes ===
+Target: SecureVault Corp TLS heartbeat endpoint (now decommissioned)
+
+The endpoint accepted a JSON heartbeat request:
+  {"type": "heartbeat", "payload": "<data>", "length": <N>}
+
+It echoed back exactly `length` bytes read from a shared memory
+region, without checking that `length` matched how much payload
+was actually sent. By declaring a length far larger than the real
+payload, several malformed requests were sent and the raw
+responses were captured to capture_01.bin .. capture_06.bin.
+
+server_public.pem and flag.enc were also recovered from the
+engagement. Somewhere in one of the captures is the private key
+matching that public key.
